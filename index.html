@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dooh Café — Slow sips, warm light</title>
+    <meta name="description" content="Dooh Café: specialty coffee, real matcha, and a warm seat by the window. Starter demo page." />
+    <meta name="theme-color" content="#0b0705" />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- First paint screen -->
+    <div id="loader" aria-hidden="true">
+      <span>DOOH</span>
+      <small>CAFÉ</small>
+    </div>
+
+    <!-- Photo fallback when WebGL is not available -->
+    <div id="fallback-bg" aria-hidden="true"></div>
+
+    <!-- 3D scene and snow sit behind / above the content -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="brand glass-pill" href="#hero" aria-label="Dooh Café, back to top">DOOH <span>CAFÉ</span></a>
+      <button id="winter-toggle" class="glass-pill toggle" type="button" aria-pressed="true">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="label">Winter · on</span>
+      </button>
+    </header>
+
+    <main id="page">
+      <!-- 1. Hero -->
+      <section class="section hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Specialty coffee · Open late</p>
+          <h1>Slow sips.<br /><em>Warm light.</em></h1>
+          <p class="lede">Small-batch roast, real matcha, and a seat by the window. This is a moving preview of the Dooh Café site.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">See the menu</a>
+            <a class="btn btn-ghost" href="#visit">Find us</a>
+          </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+      </section>
+
+      <!-- 2. Brand promise -->
+      <section class="section split" id="promise">
+        <article class="glass panel reveal">
+          <p class="eyebrow">The Dooh way</p>
+          <h2>Made <em>slow</em>,<br />served warm.</h2>
+          <p class="panel-text">
+            Every cup starts with beans we roast in small batches. Then we take our time: the grind, the pour, the
+            milk, the seat by the window.
+          </p>
+          <ul class="facts">
+            <li><strong>18h</strong><span>Slow cold brew</span></li>
+            <li><strong>96°</strong><span>Brew water</span></li>
+            <li><strong>0</strong><span>Rushed orders</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 3. Seasonal scroll message 1 -->
+      <section class="section message" id="message-1" aria-label="Seasonal greeting">
+        <div class="message-card glass">
+          <span class="orn" aria-hidden="true">✦ &nbsp;✧&nbsp; ✦</span>
+          <p class="eyebrow" id="m1-eyebrow">Dooh Café · December</p>
+          <h2 class="festive" id="m1-title">Merry <em>Christmas</em></h2>
+          <p class="sub" id="m1-sub">A warm cup on a cold night.</p>
+        </div>
+      </section>
+
+      <!-- 4. Menu -->
+      <section class="section menu" id="menu">
+        <header class="section-head reveal">
+          <p class="eyebrow">The menu</p>
+          <h2>Signatures, <em>poured slow</em></h2>
+        </header>
+        <div class="cards">
+          <article class="card glass reveal" data-item="latte">
+            <div class="card-media">
+              <img
+                src="/assets/iced-latte.jpg"
+                alt="Iced latte in a clear glass on a dark walnut counter, with ice and a swirl of cream in the milk"
+                width="1024"
+                height="1024"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>Dooh Iced Latte</h3>
+                <span class="tag">Signature iced</span>
+              </div>
+              <p>Double espresso, cold milk and a slow swirl of cream. Sweet, strong and cold.</p>
+              <div class="card-foot">
+                <span class="price">$5.50</span>
+                <button class="add-btn" type="button" data-add="latte" aria-label="Add Dooh Iced Latte to your order">Add</button>
+              </div>
+            </div>
+          </article>
+          <article class="card glass reveal" data-item="matcha">
+            <div class="card-media">
+              <img
+                src="/assets/iced-matcha.png"
+                alt="Iced matcha latte in a tall clear glass on a dark walnut counter, green matcha layered over white milk"
+                width="1024"
+                height="1024"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>Dooh Iced Matcha</h3>
+                <span class="tag">Real matcha</span>
+              </div>
+              <p>Stone-ground matcha over cold milk. Grassy, soft, and not too sweet.</p>
+              <div class="card-foot">
+                <span class="price">$6.50</span>
+                <button class="add-btn" type="button" data-add="matcha" aria-label="Add Dooh Iced Matcha to your order">Add</button>
+              </div>
+            </div>
+          </article>
+          <article class="card card-text glass reveal" data-item="spanish">
+            <div class="card-art" aria-hidden="true"><span>sweet</span></div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>Spanish Latte</h3>
+                <span class="tag">House favourite</span>
+              </div>
+              <p>Double espresso, sweet condensed milk and steamed milk. Smooth and rich.</p>
+              <div class="card-foot">
+                <span class="price">$6.00</span>
+                <button class="add-btn" type="button" data-add="spanish" aria-label="Add Spanish Latte to your order">Add</button>
+              </div>
+            </div>
+          </article>
+          <article class="card card-text glass reveal" data-item="cappuccino">
+            <div class="card-art" aria-hidden="true"><span>foam</span></div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>Cappuccino</h3>
+                <span class="tag">Classic</span>
+              </div>
+              <p>Espresso, steamed milk and a deep cap of soft foam.</p>
+              <div class="card-foot">
+                <span class="price">$4.75</span>
+                <button class="add-btn" type="button" data-add="cappuccino" aria-label="Add Cappuccino to your order">Add</button>
+              </div>
+            </div>
+          </article>
+          <article class="card card-text glass reveal" data-item="flatwhite">
+            <div class="card-art" aria-hidden="true"><span>silky</span></div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>Flat White</h3>
+                <span class="tag">Two shots</span>
+              </div>
+              <p>Two ristretto shots under a thin layer of velvety milk.</p>
+              <div class="card-foot">
+                <span class="price">$4.75</span>
+                <button class="add-btn" type="button" data-add="flatwhite" aria-label="Add Flat White to your order">Add</button>
+              </div>
+            </div>
+          </article>
+          <article class="card card-text glass reveal" data-item="coldbrew">
+            <div class="card-art" aria-hidden="true"><span>slow</span></div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>18h Cold Brew</h3>
+                <span class="tag">Steeped cold</span>
+              </div>
+              <p>Steeped for eighteen hours. Dark, smooth and low in acid.</p>
+              <div class="card-foot">
+                <span class="price">$5.25</span>
+                <button class="add-btn" type="button" data-add="coldbrew" aria-label="Add 18h Cold Brew to your order">Add</button>
+              </div>
+            </div>
+          </article>
+          <article class="card card-text glass reveal" data-item="hotchoc">
+            <div class="card-art" aria-hidden="true"><span>warm</span></div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>Hot Chocolate</h3>
+                <span class="tag">Real chocolate</span>
+              </div>
+              <p>Dark chocolate melted into hot milk. Thick, sweet and cosy.</p>
+              <div class="card-foot">
+                <span class="price">$5.00</span>
+                <button class="add-btn" type="button" data-add="hotchoc" aria-label="Add Hot Chocolate to your order">Add</button>
+              </div>
+            </div>
+          </article>
+          <article class="card card-text glass reveal" data-item="croissant">
+            <div class="card-art" aria-hidden="true"><span>baked</span></div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>Butter Croissant</h3>
+                <span class="tag">Baked today</span>
+              </div>
+              <p>Layered, flaky and baked in small trays each morning.</p>
+              <div class="card-foot">
+                <span class="price">$3.75</span>
+                <button class="add-btn" type="button" data-add="croissant" aria-label="Add Butter Croissant to your order">Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="menu-note reveal">Eight of our favourites. Prices are placeholders, and the first two photos are temporary preview images.</p>
+        <p class="menu-cta reveal"><a class="glass-pill" href="#order">Start your order</a></p>
+      </section>
+
+      <!-- 5. Order (demo: no payment) -->
+      <section class="section order" id="order">
+        <header class="section-head reveal">
+          <p class="eyebrow">Order ahead</p>
+          <h2>Your order, <em>ready when you are</em></h2>
+        </header>
+        <article class="glass panel order-panel reveal">
+          <ul class="order-list" id="order-list" aria-label="Choose your items"></ul>
+          <div class="order-total">
+            <span>Total</span>
+            <strong id="order-total">$0.00</strong>
+          </div>
+          <p class="order-msg" id="order-msg" role="status" aria-live="polite">
+            Pick your items here or with the Add buttons on the menu. No payment is taken in this demo.
+          </p>
+          <div class="order-actions">
+            <button class="btn btn-ghost" id="order-clear" type="button">Clear</button>
+            <button class="btn btn-primary" id="order-send" type="button">Send order</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. Seasonal scroll message 2 -->
+      <section class="section message" id="message-2" aria-label="Invitation">
+        <div class="message-card glass">
+          <span class="orn" aria-hidden="true">✧ &nbsp;✦&nbsp; ✧</span>
+          <p class="eyebrow" id="m2-eyebrow">From all of us at Dooh</p>
+          <h2 class="festive" id="m2-title">Come to Dooh to <em>enjoy your time</em></h2>
+          <p class="sub" id="m2-sub">Mulled spice, dark roast and soft lights, until late.</p>
+        </div>
+      </section>
+
+      <!-- 7. Visit -->
+      <section class="section visit" id="visit">
+        <article class="glass panel visit-panel reveal">
+          <p class="eyebrow">Visit</p>
+          <h2>Pull up a <em>chair</em>.</h2>
+          <div class="visit-grid">
+            <div>
+              <h3>Hours</h3>
+              <p>Every day<br />8:00 – 00:00</p>
+            </div>
+            <div>
+              <h3>Where</h3>
+              <p>Dooh Café<br />Add the real address here.</p>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="#hero">Back to top</a>
+        </article>
+        <footer class="foot">© <span id="year"></span> Dooh Café · Starter demo · Photos are temporary preview images</footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
